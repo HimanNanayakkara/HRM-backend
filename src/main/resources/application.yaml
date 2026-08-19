@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: hrm
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/hrms
+    username: root
+    password: Himax.lk2003
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+
+    show-sql: true
+
+    properties:
+      hibernate:
+        format_sql: true
+
+server:
+  port: 9090
+
+jwt:
+  secret-key: my-super-secret-key-for-learning-jwt-in-hrms-project-123456789
+  expiration: 86400000

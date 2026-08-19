@@ -1,0 +1,9 @@
+package iil.learning.hrm.auth.dto;
+
+import jakarta.validation.constraints.NotBlank;
+
+public record AuthRequestDto(
+    @NotBlank(message = "Username is required")
+    String username,
+    @NotBlank(message = "password is required")
+    String password){}
