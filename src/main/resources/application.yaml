@@ -19,7 +19,7 @@ spring:
         format_sql: true
 
 server:
-  port: 9090
+  port: 8080
 
 jwt:
   secret-key: my-super-secret-key-for-learning-jwt-in-hrms-project-123456789
