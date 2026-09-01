@@ -20,8 +20,11 @@ public class JwtService {
     @Value("${jwt.expiration}")
     private long jwtExpiration;
 
-    public String generateToken(String username){
-        return Jwts.builder().subject(username).issuedAt(new Date())
+    public String generateToken(UserDetails userDetails){
+        return Jwts.builder().subject(userDetails.getUsername()).claim("role", userDetails.getAuthorities().stream()
+                .map(auth -> auth.getAuthority().replace("ROLE_", ""))
+                .findFirst()
+                .orElse("")).issuedAt(new Date())
                 .expiration(new Date(System.currentTimeMillis()+jwtExpiration))
                 .signWith(getSigningKey()).compact();
     }
@@ -54,6 +57,9 @@ public class JwtService {
     public boolean isTokenValid(String token, UserDetails userDetails){
         String username=extractUsername(token);
         return username.equals(userDetails.getUsername()) && !isTokenExpired(token);
+    }
+    public String extractRole(String token){
+        return extractClaim(token, claims -> claims.get("role", String.class));
     }
 
 }

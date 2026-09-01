@@ -33,7 +33,7 @@ public class EmployeeController {
 
     @GetMapping
     @PreAuthorize("hasRole('ADMIN') or hasRole('HR')")
-    public Page<EmployeeResponseDto> getAllEmployees(@ParameterObject @PageableDefault(size = 5,sort = "id") Pageable pageable){
+    public Page<EmployeeResponseDto> getAllEmployees(@ParameterObject @PageableDefault(size = 1000,sort = "id") Pageable pageable){
         return employeeService.getAllEmployees(pageable);
     }
 

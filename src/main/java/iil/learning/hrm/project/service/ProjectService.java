@@ -1,5 +1,7 @@
 package iil.learning.hrm.project.service;
 
+import iil.learning.hrm.employee.dto.EmployeeResponseDto;
+import iil.learning.hrm.employee.mapper.EmployeeMapper;
 import iil.learning.hrm.employee.repo.EmployeeRepo;
 import iil.learning.hrm.employee.specification.EmployeeSpecification;
 import iil.learning.hrm.entity.Employee;
@@ -18,6 +20,7 @@ import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -25,6 +28,7 @@ public class ProjectService {
     private final ProjectRepo projectRepo;
     private final EmployeeRepo employeeRepo;
     private final ProjectMapper projectMapper;
+    private final EmployeeMapper employeeMapper;
 
     public ProjectResponseDto createProject(ProjectRequestDto dto){
         Employee manager = employeeRepo.findById(dto.getManagerId())
@@ -152,4 +156,15 @@ public class ProjectService {
     }
 
 
+    public List<EmployeeResponseDto> getProjectEmployees(Long projectId) {
+        Project project = projectRepo.findById(projectId)
+                .orElseThrow(() ->
+                        new RuntimeException("Project not found")
+                );
+
+        return project.getTeamMembers()
+                .stream()
+                .map(employeeMapper::toDto)
+                .toList();
+    }
 }

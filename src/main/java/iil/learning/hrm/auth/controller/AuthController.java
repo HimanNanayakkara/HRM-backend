@@ -20,6 +20,7 @@ public class AuthController {
     @PostMapping("/login")
     public AuthResponseDto login(@Valid @RequestBody AuthRequestDto dto){
         return authService.login(dto);
+
     }
 
     @GetMapping("/me")

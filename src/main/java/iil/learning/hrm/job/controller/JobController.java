@@ -29,8 +29,8 @@ public class JobController {
     }
 
     @GetMapping
-    @PreAuthorize("hasAnyRole('ADMIN','HR')")
-    public Page<JobResponseDto> getAllJobs(@RequestParam String title,@PageableDefault(size = 5) Pageable pageable){
+
+    public Page<JobResponseDto> getAllJobs(@RequestParam(required = false, defaultValue = "")  String title,@PageableDefault(size = 1000) Pageable pageable){
         return service.getAllJobs(title,pageable);
     }
 

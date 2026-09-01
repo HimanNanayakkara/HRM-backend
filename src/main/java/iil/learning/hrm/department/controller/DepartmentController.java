@@ -29,7 +29,7 @@ public class DepartmentController {
     }
 
     @GetMapping
-    public Page<DepartmentResponseDto> getAllDept(@RequestParam(required = false) String name,@PageableDefault(size = 5) Pageable pageable){
+    public Page<DepartmentResponseDto> getAllDept(@RequestParam(required = false) String name,@PageableDefault(size = 1000) Pageable pageable){
         return service.getAllDepartments(name,pageable);
     }
 

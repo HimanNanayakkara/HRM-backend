@@ -1,5 +1,6 @@
 package iil.learning.hrm.project.controller;
 
+import iil.learning.hrm.employee.dto.EmployeeResponseDto;
 import iil.learning.hrm.enums.ProjectStatus;
 import iil.learning.hrm.project.dto.ProjectRequestDto;
 import iil.learning.hrm.project.dto.ProjectResponseDto;
@@ -14,6 +15,7 @@ import org.springframework.security.core.parameters.P;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/v1/projects")
@@ -101,5 +103,15 @@ public class ProjectController {
                 projectId,
                 employeeId
         );
+    }
+
+    @GetMapping("/{projectId}/employees")
+    @PreAuthorize(
+            "hasRole('ADMIN') or hasRole('HR') or @projectSecurityService.isManager(#projectId)"
+    )
+    public List<EmployeeResponseDto> getProjectEmployees(
+            @PathVariable Long projectId
+    ) {
+        return service.getProjectEmployees(projectId);
     }
 }
